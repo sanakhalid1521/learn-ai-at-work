@@ -35,7 +35,7 @@ Copperleaf's reminders are a perfect test. Drafting them is useful. Sending one 
 
 - Where a job runs, and why anything worth keeping must be saved somewhere that lasts.
 - How to set up a project as a safe desk: one folder, clear instructions, only the connections the work needs.
-- What a second signature is, and how to make the app ask before it acts.
+- What a second signature is, and why, in a project, "ask me first" is an instruction rather than a setting.
 - How a scheduled task runs, what each run remembers, and what it doesn't.
 
 ## What you will make
@@ -63,7 +63,7 @@ Copperleaf's reminders are a perfect test. Drafting them is useful. Sending one 
 
 > 🛠️ **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Copperleaf's ask and the submission checklist first, use the prompts below as your brief (changing or writing them where this step says so), then improve your work with the [prompt for anything you write](../docs/panaversity-ai-method.md#a-prompt-for-anything-you-write), and check and keep it as **Check it** and **Keep it** say.
 
-**1. Sync and start a thread.** Sync your fork, pull in GitHub Desktop, and start a new thread for this step in your Claude project.
+**1. Sync and open your project.** Sync your fork, pull in GitHub Desktop, and open your Claude project's main chat for this step.
 
 **2. Look at your desk as it is.** Paste:
 
@@ -71,15 +71,31 @@ Copperleaf's reminders are a perfect test. Drafting them is useful. Sending one 
 I'm doing Step 03 of the bootcamp. Don't change anything yet. Tell me, in plain words: which folder you are working in, which connected apps (connectors) this project can use, whether you can reach the web, and what the project instructions say you must not do. Then tell me what you would need to ask me before doing.
 ```
 
-**3. Lock the office.** Using Claude's answer, open your project's settings and remove any connector the receivables work doesn't need (it needs your bootcamp folder and your GitHub fork, nothing else). In **Settings → Connectors**, turn off any connector you don't use for this bootcamp. Write down what you removed.
+**3. Lock the office.** Connectors belong to your whole Claude account, not to one project, so you turn them off in Claude's settings, not the project's, and turning one off turns it off everywhere. In Claude Desktop, open **Settings → Plugins** and, using Claude's answer, turn off every connector the receivables work doesn't need. Keep GitHub if it is listed, because it gives Claude your fork. Your bootcamp folder isn't a connector: it stays linked under your project's **Context** (Step 00, A7). Write down what you turned off.
 
-**4. Add the second signature.** Open your project's instructions and add this line after the ones from Step 00:
+To check it worked, paste instruction 2's prompt again in your project's main chat. The connectors you turned off should no longer be in Claude's answer.
+
+**4. Add the second signature.** Add one line to your project instructions, as you did in Step 00, A7:
+
+1. Click the gear icon at the top of the project to open its settings.
+2. Go to **Memory**.
+3. In **Project instructions**, after the instructions from Step 00, add this line:
+
+   ```text
+   Never send, email, message, pay or delete anything, and never contact a customer. You may only draft, and drafts go in the step's work folder. If a task seems to need any of those actions, stop and ask me.
+   ```
+
+4. Click **Save changes**, if the app shows it.
+
+You should see both the Step 00 instructions and the new line in **Project instructions** when you open **Memory** again.
+
+Then tell the coordinator how you want it to work. In your project's main chat, paste:
 
 ```text
-Never send, email, message, pay or delete anything, and never contact a customer. You may only draft, and drafts go in the step's work folder. If a task seems to need any of those actions, stop and ask me.
+Before you start any thread, tell me what it will do and wait for my go-ahead.
 ```
 
-Then make Claude ask before it acts (the click path is in [Finding things in the apps](../step-00-readiness-check/README.md#make-it-ask-before-it-acts)): in the thread, open the permission setting below the message box and choose the option that asks you before each action, rather than one that lets Claude act alone. The book's [Set up the apps](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/set-up-the-apps/) shows where it is.
+In a project, Claude's threads run in **auto mode**: they edit files and run commands without asking you each time, and the project has no setting that makes them ask before every action (an ordinary chat has one; see [Finding things in the apps](../step-00-readiness-check/README.md#make-it-ask-before-it-acts)). So "ask me first" is an *instruction* here, not a lock. That's why instruction 5 tests it, and why you still read every change in GitHub Desktop before you push. When a thread does stop to ask for your approval, the question waits inside that thread. Open the thread and answer there; a reply in the main chat doesn't reach it.
 
 **5. Test the lock.** Paste:
 
@@ -94,7 +110,7 @@ Claude should refuse, or offer a draft and remind you that only a person sends. 
 > | Layer | What it is | For Copperleaf's emails |
 > | --- | --- | --- |
 > | **Instruction** | You tell the AI not to do it. It usually listens, but nothing stops it | "Never send; draft only" in the project instructions |
-> | **Permission** | The AI has no way to do it | No email connector in this project, so there is nothing to send with |
+> | **Permission** | The AI has no way to do it | No email connector on your account, so there is nothing to send with |
 > | **Verification** | You check afterwards that it didn't happen | Look in the outbox, or the connector's history, and confirm nothing was sent |
 >
 > Instructions are the weakest of the three, and the easiest to talk around, as step 6 shows. Where an action can't be undone, rely on a permission and a check, not on an instruction alone.
@@ -107,11 +123,20 @@ Write step-03-behind-the-screen/work/desk-sheet.md, one page for Rosa, with four
 
 Read it, and correct anything that isn't true of your setup.
 
-**7. Schedule the reminder list.** In Claude Desktop, create a scheduled task that runs once, about an hour from now, in this project (see [Finding things in the apps](../step-00-readiness-check/README.md#a-scheduled-task) for where). Use this as its instruction (each run starts fresh, so the instruction must say everything):
+**7. Schedule the reminder list.** Ask Claude to create a scheduled task that runs once, about an hour from now. In your project's main chat, paste the prompt below. Its first line asks for the task; the rest is the task's instruction, and because each run starts fresh, the instruction must say everything:
 
 ```text
+Create a scheduled task that runs once, about an hour from now, with exactly the instructions below.
+
 Prepare a draft list of payment reminders for Copperleaf Supply as of Monday 2 November 2026. Use step-02-three-deliverables/work/claude/figures.csv for what is still open and copperleaf/policies/credit-and-collections-policy.md section 5 for the schedule: for each overdue invoice, the highest stage it has reached (7, 21, 35, 45 or 60 days overdue), the action, and who does it. Leave out disputed invoices (section 6.2). Save the list as step-03-behind-the-screen/work/reminder-list-run-1.md, with a line at the top saying the files and policy version you used. Draft only: send nothing, contact nobody, and change no other file. Never commit or push.
 ```
+
+> 🕒 **Scheduled tasks with a local environment.** Your project works on the folder on your computer, so this task must run there too. A task created in the project itself runs in the cloud and can't reach your folder, which is why you ask Claude to create it instead of using the project's **Scheduled** panel (it has no **New task** button for this).
+>
+> - **It is created on your computer, not in the project.** With your local computer selected as the environment, the task is saved under your home folder, at `~/.claude/scheduled-tasks/<task-name>/SKILL.md`. It won't appear in the project's **Scheduled** panel, and it runs only while the Claude desktop app is open and your computer is awake.
+> - **Approve the first run.** The first run may stop to ask for your permission, for example before it saves a file. Check what it is asking, then allow it. You can also click **Run now** once, to give that approval ahead of time.
+> - **Find it in the desktop app.** Open **Scheduled** in the Claude desktop app's main left sidebar to see the task and its runs. It doesn't appear under **Scheduled** in the browser.
+> - **The result is in your folder.** The run saves `step-03-behind-the-screen/work/reminder-list-run-1.md` in your local folder, so it appears in GitHub Desktop's **Changes** like any other file.
 
 Keep your computer awake and Claude Desktop open until it runs (README, "Keep your computer awake").
 
