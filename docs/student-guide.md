@@ -152,7 +152,7 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 **Then, for every step:**
 
 1. **Sync.** On your fork's GitHub page click **Sync fork → Update branch**, then **Fetch origin** and **Pull origin** in GitHub Desktop, so you have the latest version of the bootcamp.
-2. **Start a new thread** for the step in your Claude project, and paste the step's prompts one at a time. Claude reads Copperleaf's files in your folder and saves what it makes into the step's `work/` folder. Read its plan before you let it start.
+2. **Open your Claude project's main chat** for the step, and paste the step's prompts one at a time. Its coordinator starts a thread for the work. Claude reads Copperleaf's files in your folder and saves what it makes into the step's `work/` folder. Read its plan before you let it start.
 3. **Check the work** against Copperleaf's files, using the step's checks.
 4. **Read the changes in GitHub Desktop.** Every changed file is listed with what changed, line by line. Open any sheet, document or slide file the job made.
 5. **Commit and push.** Write a short summary, click **Commit to main**, then **Push origin**.
@@ -243,7 +243,7 @@ Never present a simulated run as a live one, not even by leaving the label off: 
 | 4 | 06 | A skill the team shares | Write `SKILL.md` as asked, then paste its steps at the top of a chat for the "with the skill" test | **simulated** on that test |
 | 4 | 07 | A skill for the month-end | Paste the skill's steps into an ordinary chat instead of adding the skill; the script, the run and the tests work as written | **simulated** |
 | 7 | 13 | Handing work off (a scheduled task or cloud session) | Give the complete instruction to a fresh ordinary chat with no other context | **simulated: not run unattended** |
-| 10 | 19 | Project permissions and connectors to narrow | In instruction 4, list what an ordinary chat can do (attach files, search the web, run code, remember things) and narrow those settings instead | Nothing: this is a real test of your own settings |
+| 10 | 19 | Project permissions, and the connectors on your account, to narrow | In instruction 4, list what an ordinary chat can do (attach files, search the web, run code, remember things) and narrow those settings instead | Nothing: this is a real test of your own settings |
 | 10 | 20 | A separate project with only approved knowledge, and a connector | Put the five concepts in one zip, attach only that zip to a fresh chat with the project instructions pasted first, and run the tests there. Memory and incognito work on free plans | **simulated** in `project-setup.md` |
 | 11 | 21 | A scheduled job and a triggered job | Run each job by hand at its trigger: Monday at 7:00, and when you create the inbox file | **simulated** on both runs |
 | 12 | 24 | The job run in your project | Run it in a fresh chat with the brief, the Authority Envelope, the five concepts and the files the brief names attached. Without a ChatGPT run, write the transfer plan the step describes. The changed-data check is done the same way | Say so in `audit-pack.md` |
@@ -620,7 +620,7 @@ Step 00's [Finding things in the apps](../step-00-readiness-check/README.md#find
 
 **At home:** step 20 instructions 7 to 9 (memory, the connector, one change in every copy, draft 7); record defence 3.
 
-**Claude plan:** Pro for project permissions, the project with approved knowledge, memory and the connector. Without Pro, you narrow an ordinary chat's settings and attach one zip of the concepts.
+**Claude plan:** Pro for project permissions, the project with approved knowledge, memory, and a connector on your account. Without Pro, you narrow an ordinary chat's settings and attach one zip of the concepts.
 
 **Read before class 11** (at home; class 11 opens with a recall):
 
